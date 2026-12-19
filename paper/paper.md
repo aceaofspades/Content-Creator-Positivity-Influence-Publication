@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Studios cultivate content creators through creator programs, early access, and coordinated launch coverage, and a common conception holds that prominent creators shape how communities feel about a game. Elite influence theory predicts this of opinion leaders. We ask whether creators act as such elites, testing whether creator sentiment leads community sentiment (H1), whether that lead scales with reach and authority (H2), and whether creator engagement signals lead player-count declines (H3). We study five live-service games (Destiny 2, Warframe, Counter-Strike, Dota 2, Dead by Daylight): 47,891 YouTube videos, 667,445 Reddit submissions, 3.95 million comments, and 8–11 years of player counts, with sentiment scored by an LLM validated against human ratings in Destiny 2 (r = 0.82). The planned daily tests disagree: no creator-leading cross-correlation peak survives family-wise correction, while creator → community Granger tests survive it in Destiny 2 and Warframe, with small single-lag gains (ΔR² ≤ 0.011). Requiring both, a rule set after the results, no game meets H1. In a weekly test added later, Warframe's creators lead submissions by three weeks (r = 0.25; Holm p = 0.036 across 20 cells); the lead is slow, absent from comments, and no stronger among high-reach or high-authority creators. In Destiny 2, creator and community sentiment move together within the same week (r = 0.41). Counter-Strike and Dota 2 show no hypothesis-consistent lead, and Dead by Daylight only a fragile candidate. H2 is unsupported and H3 does not replicate; sentiment never improves player-count prediction beyond persistence (15 game × horizon tests). As scored by the model, creators are persistently more positive than their subreddits (+0.69 to +1.14 points), though human ratings confirm the direction only marginally.
+Studios cultivate content creators through creator programs, early access, and coordinated launch coverage, and a common conception holds that prominent creators shape how communities feel about a game. Elite influence theory predicts this of opinion leaders. We ask whether creators act as such elites, testing whether creator sentiment leads community sentiment (H1), whether that lead scales with reach and authority (H2), and whether creator engagement signals lead player-count declines (H3). We study five live-service games (Destiny 2, Warframe, Counter-Strike, Dota 2, Dead by Daylight): 47,891 YouTube videos, 667,445 Reddit submissions, 3.95 million comments, and 8–11 years of player counts, with sentiment scored by an LLM validated against human ratings in Destiny 2 (r = 0.85). The planned daily tests disagree: no creator-leading cross-correlation peak survives family-wise correction, while creator → community Granger tests survive it in Destiny 2 and Warframe, with small single-lag gains (ΔR² ≤ 0.011). Requiring both, a rule set after the results, no game meets H1. In a weekly test added later, Warframe's creators lead submissions by three weeks (r = 0.25; Holm p = 0.036 across 20 cells); the lead is slow, absent from comments, and no stronger among high-reach or high-authority creators. In Destiny 2, creator and community sentiment move together within the same week (r = 0.41). Counter-Strike and Dota 2 show no hypothesis-consistent lead, and Dead by Daylight only a fragile candidate. H2 is unsupported and H3 does not replicate; sentiment never improves player-count prediction beyond persistence (15 game × horizon tests). As scored by the model, creators are persistently more positive than their subreddits (+0.69 to +1.14 points); human ratings in Destiny 2 confirm the direction and show that the model inflates its size.
 
 ## 1. Introduction
 
@@ -68,21 +68,22 @@ Sentiment is scored from −2 to +2. "Unclear" is treated as missing, never as 0
 
 ### 4.3 Validation
 
-A human rater, blind to model output, labeled a Destiny 2 test set of 75 items (25 each of creator transcripts, submissions, and comments, stratified by year; Table 2).
+Each item in a Destiny 2 test set of 147 items (47 creator transcripts, 50 submissions, and 50 comments, stratified by year; Table 2) was labeled by one human rater, blind to model output.
 
 **Table 2. Human–LLM agreement (Destiny 2).**
 
 | Field | Metric | Value | n |
 |-------|--------|-------|---|
-| Sentiment score | Pearson r / MAE / within-1 | 0.82 / 0.32 / 0.99 | 75 |
-| Optimism | Pearson r / MAE | 0.84 / 0.45 | 49 |
-| Emotional tone (valence-collapsed) | Cohen's κ | 0.78 | 70 |
-| Burned out; would recommend | Cohen's κ | 1.0 | 25 |
-| Still playing | Raw agreement | 25/25 (κ undefined) | 25 |
+| Sentiment score | Pearson r / MAE / within-1 | 0.85 / 0.29 / 0.99 | 147 |
+| Optimism | Pearson r / MAE | 0.80 / 0.46 | 95 |
+| Emotional tone (valence-collapsed) | Cohen's κ | 0.72 | 126 |
+| Burned out | Cohen's κ | 0.79 | 47 |
+| Would recommend | Cohen's κ | 0.54 | 47 |
+| Still playing | Raw agreement | 47/47 (κ undefined) | 47 |
 
-*All 25 creator items were "still playing: yes" for both model and rater, so that field's accuracy on negative cases is untested.*
+*All 47 creator items were "still playing: yes" for both model and rater, so that field's accuracy on negative cases is untested.*
 
-Sentiment agreement is comparable to the split-half reliability of crowdsourced emotion-intensity annotation (r ≈ 0.80–0.88; Mohammad & Bravo-Marquez, 2017), although that figure compares aggregated annotations and ours compares the model with one rater. Topic fields were not separately validated, so topic-level results are exploratory, and measurement quality in the other four games is assumed rather than verified.
+Sentiment agreement is comparable to the split-half reliability of crowdsourced emotion-intensity annotation (r ≈ 0.80–0.88; Mohammad & Bravo-Marquez, 2017), although that figure compares aggregated annotations and ours compares the model with one rater. Agreement on *would recommend* is only moderate: the model assigns "conditional" or "no" to seven items the rater marked "yes". Topic fields were not separately validated, so topic-level results are exploratory, and measurement quality in the other four games is assumed rather than verified.
 
 ## 5. Methods
 
@@ -238,7 +239,7 @@ A related exploratory Destiny 2 result, that late-season creator sentiment predi
 
 As scored by the model, in every game creators score higher than their subreddit's submissions by +1.07 (Destiny 2), +0.71 (Warframe), +0.69 (Counter-Strike), +1.14 (Dota 2), and +0.72 (Dead by Daylight) points per week on average, and are more positive in 83–100% of weeks with overlapping data (Figure 6). Against comments the gap is smaller and less uniform (+0.14 to +0.57). The gap does not lead player counts: the divergence → player cross-correlation has no gated peak in three games, and Warframe's and Dead by Daylight's gated cells have players leading.
 
-Because one LLM scores both genres of text, part of the gap could be calibration. In the Destiny 2 validation set, the model over-scores creator content relative to the human rater by +0.28 (95% bootstrap CI [0.12, 0.44]) and is unbiased on submissions (−0.04 [−0.28, 0.20]). The rater's own creator − submission gap is +0.60, but with 25 items per genre its interval reaches zero ([0.00, 1.16]). So the model inflates the magnitude, the human ratings confirm the direction only marginally, and neither check exists outside Destiny 2. We report the gap as a model-measured offset.
+Because one LLM scores both genres of text, part of the gap could be calibration. In the Destiny 2 validation set, the model over-scores creator content relative to the human rater by +0.21 (95% bootstrap CI [0.06, 0.36]) and is unbiased on submissions (−0.08 [−0.22, 0.06]). The rater's own creator − submission gap is +0.66 [0.22, 1.07], against +0.95 by the model. So the direction holds in human ratings and the model inflates the magnitude by about a third; neither check exists outside Destiny 2. We report the gap as a model-measured offset.
 
 ![Figure 6](../analysis/destiny2/outputs/figures/08a_divergence_timeseries.png)
 *Figure 6. Destiny 2 creator and community sentiment over time. Top: player count. Middle: creator − community gap (solid: submissions; dashed: comments). Bottom: creator, submission, and comment sentiment.*
@@ -285,7 +286,7 @@ We do not claim to falsify elite influence in games. The claim is narrower: at a
 
 **Creator panel.** Channels were selected as opinion-forward and moderately to highly followed, so findings describe that segment. The 2,000-video cap means panel composition drifts over time (one Dead by Daylight creator contributes 28% of that game's corpus, all in the final 15 months). Two Destiny 2 creators were collected but not processed.
 
-**Measurement.** The instrument is validated against a single rater, for Destiny 2 only; the human–human ceiling is not established, topic fields are unvalidated, and the calibration of the positivity gap rests on 25 items per genre. This matters most for Warframe, whose positive result has no game-specific validation. No sampling seed was fixed, so model outputs are not exactly reproducible, and we have not measured test–retest agreement. View counts are accumulated at collection time, which under-weights recent videos in reach analyses.
+**Measurement.** The instrument is validated against one rater per item, for Destiny 2 only; the human–human ceiling is not established, topic fields are unvalidated, and *would recommend*, the field behind the one H3 association, agrees with the rater only moderately. This matters most for Warframe, whose positive result has no game-specific validation. No sampling seed was fixed, so model outputs are not exactly reproducible, and we have not measured test–retest agreement. View counts are accumulated at collection time, which under-weights recent videos in reach analyses.
 
 **Design.** Precedence is not causation; every result is an observational association or a bound on one. The study was not pre-registered, and the weekly H1 test, the H1 decision rule, and the correction families were fixed after results were seen (§3). The power simulation plants a single linear lead at one lag and does not cover leads spread across lags or confined to particular periods. The secondary games' 6–9 creators make heterogeneity tests uninformative there. Sparse creator series (Counter-Strike has a median of 5 videos per week against Destiny 2's 49) attenuate correlations, so effect sizes are not comparable across games.
 

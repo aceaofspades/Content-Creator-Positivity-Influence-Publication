@@ -1,5 +1,5 @@
 quantity,estimate,ci_lower,ci_upper
-creator_llm_minus_human,0.28,0.12,0.44
-submission_llm_minus_human,-0.04,-0.28,0.2
-human_creator_minus_submission,0.6,0.0,1.16
-llm_creator_minus_submission,0.92,0.44,1.36
+creator_llm_minus_human,0.2128,0.0638,0.3617
+submission_llm_minus_human,-0.08,-0.22,0.06
+human_creator_minus_submission,0.6557,0.2243,1.066
+llm_creator_minus_submission,0.9485,0.5744,1.3149

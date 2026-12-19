@@ -1,7 +1,7 @@
 field,scope,type,n,pearson_r,mae,within_1_acc,kappa,interpretation
-emotional_tone (valence-collapsed),all,categorical,70,,,,0.783,substantial
-sentiment_score,all,numeric,75,0.821,0.32,0.987,,near-perfect
-optimism,submission + creator,numeric,49,0.84,0.449,1.0,,near-perfect
-still_playing,creator,categorical,25,,,,,near-perfect
-burned_out,creator,categorical,25,,,,1.0,near-perfect
-would_recommend,creator,categorical,25,,,,1.0,near-perfect
+would_recommend,creator,categorical,47,,,,0.535,moderate
+emotional_tone (valence-collapsed),all,categorical,126,,,,0.717,substantial
+still_playing,creator,categorical,47,,,,,near-perfect
+burned_out,creator,categorical,47,,,,0.789,substantial
+optimism,submission + creator,numeric,95,0.796,0.463,0.968,,substantial
+sentiment_score,all,numeric,147,0.849,0.293,0.986,,near-perfect
