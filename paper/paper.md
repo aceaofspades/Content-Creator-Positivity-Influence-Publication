@@ -68,7 +68,7 @@ Sentiment is scored from −2 to +2. "Unclear" is treated as missing, never as 0
 
 ### 4.3 Validation
 
-Each item in a Destiny 2 test set of 147 items (47 creator transcripts, 50 submissions, and 50 comments, stratified by year; Table 2) was labeled by one human rater, blind to model output.
+A single human rater, blind to model output, labeled a Destiny 2 test set of 147 items (47 creator transcripts, 50 submissions, and 50 comments, stratified by year; Table 2).
 
 **Table 2. Human–LLM agreement (Destiny 2).**
 
@@ -286,7 +286,7 @@ We do not claim to falsify elite influence in games. The claim is narrower: at a
 
 **Creator panel.** Channels were selected as opinion-forward and moderately to highly followed, so findings describe that segment. The 2,000-video cap means panel composition drifts over time (one Dead by Daylight creator contributes 28% of that game's corpus, all in the final 15 months). Two Destiny 2 creators were collected but not processed.
 
-**Measurement.** The instrument is validated against one rater per item, for Destiny 2 only; the human–human ceiling is not established, topic fields are unvalidated, and *would recommend*, the field behind the one H3 association, agrees with the rater only moderately. This matters most for Warframe, whose positive result has no game-specific validation. No sampling seed was fixed, so model outputs are not exactly reproducible, and we have not measured test–retest agreement. View counts are accumulated at collection time, which under-weights recent videos in reach analyses.
+**Measurement.** The instrument is validated against a single rater, for Destiny 2 only; the human–human ceiling is not established, topic fields are unvalidated, and *would recommend*, the field behind the one H3 association, agrees with the rater only moderately. This matters most for Warframe, whose positive result has no game-specific validation. No sampling seed was fixed, so model outputs are not exactly reproducible, and we have not measured test–retest agreement. View counts are accumulated at collection time, which under-weights recent videos in reach analyses.
 
 **Design.** Precedence is not causation; every result is an observational association or a bound on one. The study was not pre-registered, and the weekly H1 test, the H1 decision rule, and the correction families were fixed after results were seen (§3). The power simulation plants a single linear lead at one lag and does not cover leads spread across lags or confined to particular periods. The secondary games' 6–9 creators make heterogeneity tests uninformative there. Sparse creator series (Counter-Strike has a median of 5 videos per week against Destiny 2's 49) attenuate correlations, so effect sizes are not comparable across games.
 
